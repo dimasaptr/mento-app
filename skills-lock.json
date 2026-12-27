@@ -1,0 +1,30 @@
+{
+  "skills": {
+    "break-ui": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "90992bd71726c52f6c5e06291c8784c13e52f048519b82666fe1350b6b233767",
+      "skillPath": "skills/break-ui/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "generate-icons": {
+      "computedHash": "ae45e9778ddb06011734a757464636b5697d9d39b0cdeb0ec3d785e62fea9805",
+      "installMode": "copy",
+      "source": "./skill/generate-icons",
+      "sourceType": "local"
+    },
+    "impeccable": {
+      "computedHash": "15cf2d33fb76c6778f85707788206038de0a85d522e0469fd215100c5390c454",
+      "installMode": "copy",
+      "source": "./skill/impeccable/.agents/skills/impeccable",
+      "sourceType": "local"
+    },
+    "unslop": {
+      "computedHash": "b18de44e5c6f82ec0d31d47a0845ef84b900cff8a23517bdab1dec629a937a5e",
+      "installMode": "copy",
+      "source": "./skill/unslop/skills/unslop",
+      "sourceType": "local"
+    }
+  },
+  "version": 2
+}

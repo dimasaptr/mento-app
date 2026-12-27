@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="id" data-device="iphone">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mento · Pratinjau ponsel</title>
+  <link rel="icon" href="/favicon.ico">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      height: 100dvh;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      background: radial-gradient(ellipse at center, #272a31, #141519 76%);
+      font: 14px system-ui, sans-serif;
+      color: #f6f7fb;
+      overflow: hidden;
+    }
+    header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 8px 0;
+    }
+    .switch {
+      display: flex;
+      background: #101114;
+      border: 1px solid #373940;
+      border-radius: 14px;
+      padding: 3px;
+      gap: 3px;
+    }
+    button {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: #b7bbc4;
+      padding: 0 15px;
+      font: 550 13px system-ui, sans-serif;
+      cursor: pointer;
+    }
+    button:hover { background: #23262c; color: white; }
+    button[aria-pressed="true"] { background: #30333a; color: #fff; }
+    button[aria-pressed="true"] svg { color: #cf0; }
+    button:focus-visible { outline: 2px solid #cf0; outline-offset: 1px; }
+    output { color: #b7bbc4; font-size: 12px; font-variant-numeric: tabular-nums; }
+    main { position: relative; margin: 15px 12px 18px; }
+    .device {
+      --w: 393px; --h: 852px; --r: 54px; --top: 54px; --bottom: 32px;
+      --paper: #000; --ink: #fff; --tab: #141416;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: calc(var(--w) + 24px);
+      height: calc(var(--h) + 24px);
+      transform: translate(-50%, -50%) scale(var(--scale, 1));
+      border: 1px solid #777a81;
+      border-radius: calc(var(--r) + 12px);
+      background: linear-gradient(125deg, #a4a5a8, #3a3b41 24%, #5e6066 50%, #292b30 80%, #93959b);
+      box-shadow: 0 22px 50px #0007, inset 0 0 0 2px #141519, inset 0 0 0 4px #ffffff33;
+      padding: 11px;
+    }
+    .device[data-light="true"] { --paper: #f4f5f7; --ink: black; --tab: white; }
+    .screen {
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: var(--r);
+      overflow: hidden;
+      box-shadow: 0 0 0 7px #050506, 0 0 0 8px #45474d;
+      display: grid;
+      height: 100%;
+      grid-template-rows: var(--top) minmax(0, 1fr) var(--bottom);
+      position: relative;
+    }
+    iframe { width: 100%; height: 100%; border: none; display: block; }
+    .status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px 0 48px;
+      font: 600 16px -apple-system, 'Segoe UI', sans-serif;
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+      position: relative;
+    }
+    .signals { display: flex; align-items: center; gap: 6px; }
+    .camera {
+      width: 124px;
+      height: 36px;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 36px;
+      background: #040404;
+      box-shadow: inset 0 0 0 1px #ffffff12;
+    }
+    .camera::after {
+      content: "";
+      position: absolute;
+      width: 11px; height: 11px;
+      right: 12px; top: calc(50% - 5.5px);
+      border-radius: 50%;
+      background: radial-gradient(circle at 60% 35%, #253145, #080d16 38%, #09090a 70%);
+    }
+    .gesture { display: grid; place-items: center; pointer-events: none; }
+    .device[data-tabs="true"] .gesture { background: var(--tab); }
+    .gesture::before { content: ""; width: 134px; height: 5px; border-radius: 9px; background: currentColor; }
+    .key { position: absolute; background: #787a81; width: 3px; border-radius: 2px; }
+    .power { top: 247px; height: 97px; right: -3px; }
+    .volume { top: 190px; left: -3px; height: 62px; box-shadow: 0 79px #787a81; }
+    [data-device="android"] .device {
+      --w: 412px; --h: 915px; --r: 34px; --top: 36px; --bottom: 23px;
+    }
+    [data-device="android"] .status { padding: 0 24px; font-size: 14px; }
+    [data-device="android"] .camera { width: 17px; height: 17px; }
+    [data-device="android"] .camera::after { right: 3px; }
+    [data-device="android"] .gesture::before { height: 4px; width: 111px; }
+    [data-device="android"] .volume { right: -3px; left: auto; top: 299px; height: 116px; box-shadow: none; }
+    [data-device="android"] .power { top: 197px; height: 76px; }
+    [data-device="android"] .signals svg:first-child { order: 1; }
+    [data-device="android"] .signals svg:last-child { order: 2; }
+    @media (max-width: 365px) {
+      header { gap: 9px; }
+      button { padding-inline: 8px; gap: 5px; }
+      output { font-size: 11px; }
+    }
+    @media (max-width: 286px) { output { display: none; } }
+    @media (max-height: 640px) { main { margin-block: 8px; } header { padding-top: 6px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="switch" role="group" aria-label="Ukuran ponsel">
+      <button type="button" data-choice="iphone" aria-pressed="true">
+        <svg width="13" height="20" viewBox="0 0 14 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <rect x="1" y="1" width="12" height="20" rx="3.5"/><path d="M5.7 3.8h2.6" stroke-linecap="round"/>
+        </svg>
+        iPhone
+      </button>
+      <button type="button" data-choice="android" aria-pressed="false">
+        <svg width="13" height="20" viewBox="0 0 14 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <rect x="1" y="1" width="12" height="20" rx="2"/><circle cx="7" cy="4" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+        Android
+      </button>
+    </div>
+    <output aria-label="Dimensi layar"></output>
+  </header>
+  <main>
+    <div class="device">
+      <span class="key power"></span><span class="key volume"></span>
+      <div class="screen">
+        <div class="status" aria-hidden="true">
+          <time></time><span class="camera"></span>
+          <div class="signals">
+            <svg width="18" height="13" viewBox="0 0 18 13" fill="currentColor">
+              <rect y="8" width="3" height="5" rx=".8"/><rect x="4.7" y="5.5" width="3" height="7.5" rx=".8"/><rect x="9.4" y="3" width="3" height="10" rx=".8"/><rect x="14.1" y=".5" width="3" height="12.5" rx=".8"/>
+            </svg>
+            <svg width="17" height="13" viewBox="0 0 18 14" fill="currentColor">
+              <path d="M0 4Q9 -3 18 4L16 6Q9 1 2 6ZM3.2 7.4Q9 2.9 14.8 7.4L12.9 9.5Q9 6.6 5.1 9.5ZM6.3 10.8Q9 8.6 11.7 10.8L9 14Z"/>
+            </svg>
+            <svg width="26" height="13" viewBox="0 0 26 13" fill="currentColor">
+              <rect x=".6" y=".6" width="22" height="11.8" rx="3" fill="none" stroke="currentColor" opacity=".6"/><rect x="2.3" y="2.3" width="15" height="8.4" rx="1.6"/><path opacity=".65" d="M24 4.5q3 2 0 4Z"/>
+            </svg>
+          </div>
+        </div>
+        <iframe title="Aplikasi Mento" allow="screen-wake-lock"></iframe>
+        <div class="gesture" aria-hidden="true"></div>
+      </div>
+    </div>
+  </main>
+  <script>
+    const stage = document.querySelector('main');
+    const device = document.querySelector('.device');
+    const screenBox = document.querySelector('.screen');
+    const app = document.querySelector('iframe');
+    const buttons = document.querySelectorAll('[data-choice]');
+    const url = new URL(location.href);
+
+    function fit() {
+      const ratio = Math.min(1, stage.clientWidth / device.offsetWidth, stage.clientHeight / device.offsetHeight);
+      device.style.setProperty('--scale', ratio);
+    }
+    function selectDevice(name) {
+      const current = name === 'android' ? 'android' : 'iphone';
+      document.documentElement.dataset.device = current;
+      for (const button of buttons) button.setAttribute('aria-pressed', button.dataset.choice === current);
+      document.querySelector('output').value = screenBox.clientWidth + ' × ' + screenBox.clientHeight;
+      url.searchParams.set('device', current);
+      history.replaceState(null, '', url);
+      fit();
+    }
+    for (const button of buttons) button.onclick = () => selectDevice(button.dataset.choice);
+    selectDevice(url.searchParams.get('device'));
+    new ResizeObserver(fit).observe(stage);
+
+    function updateTime() {
+      document.querySelector('time').textContent = new Date().toTimeString().slice(0, 5);
+    }
+    updateTime();
+    setInterval(updateTime, 10000);
+
+    const systemTheme = matchMedia('(prefers-color-scheme: light)');
+    function updateTheme() {
+      const mode = JSON.parse(localStorage.getItem('mento-profile') || 'null')?.state?.themeMode;
+      device.dataset.light = mode === 'light' || (mode === 'system' && systemTheme.matches);
+    }
+    addEventListener('storage', updateTheme);
+    systemTheme.addEventListener('change', updateTheme);
+    updateTheme();
+
+    // Pertahankan halaman, sesi dan posisi gulir saat ukuran ponsel berubah.
+    app.onload = () => {
+      const doc = app.contentDocument;
+      const updateBars = () => {
+        const tabs = doc.querySelectorAll('[data-testid="app-tab-bar"]');
+        device.dataset.tabs = [...tabs].some(tab => tab.getClientRects().length > 0);
+      };
+      new MutationObserver(updateBars).observe(doc.body, { childList: true, subtree: true, attributeFilter: ['aria-hidden', 'hidden'] });
+      updateBars();
+    };
+    function hasDemoSeed() {
+      try {
+        const sessions = JSON.parse(localStorage.getItem('mento-sessions') || 'null')?.state?.sessions;
+        const ledger = JSON.parse(localStorage.getItem('mento-progress') || 'null')?.state?.ledger;
+        const active = JSON.parse(localStorage.getItem('mento-active-session') || 'null')?.state?.activeSession;
+        const hasDemoSession = Array.isArray(sessions) && sessions.some((s) => typeof s?.id === 'string' && s.id.startsWith('demo-'));
+        const hasDemoLedger = Array.isArray(ledger) && ledger.some((l) => typeof l?.id === 'string' && (l.id.startsWith('demo-') || l.id.startsWith('base:demo-')));
+        const hasDemoActive = typeof active?.sessionId === 'string' && active.sessionId.startsWith('demo-');
+        return hasDemoSession || hasDemoLedger || hasDemoActive;
+      } catch {
+        return false;
+      }
+    }
+    // Only an explicit fresh launch or leftover synthetic demo data clears this preview origin.
+    if (url.searchParams.get('fresh') === '1' || hasDemoSeed()) {
+      for (const key of Object.keys(localStorage)) {
+        if (key.startsWith('mento-')) localStorage.removeItem(key);
+      }
+      if (url.searchParams.has('fresh')) {
+        url.searchParams.delete('fresh');
+        history.replaceState(null, '', url);
+      }
+      updateTheme();
+    }
+    app.src = '/';
+  </script>
+</body>
+</html>

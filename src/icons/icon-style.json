@@ -1,0 +1,85 @@
+{
+  "name": "outline",
+  "grid": 24,
+  "live": 20,
+  "paint": "stroke",
+  "prefix": "mento",
+  "stroke": {
+    "width": 1.75,
+    "linecap": "round",
+    "linejoin": "round"
+  },
+  "radius": {
+    "outer": 2.5,
+    "inner": 1
+  },
+  "tones": {
+    "line": {
+      "fallbackOpacity": 1
+    }
+  },
+  "palette": {
+    "dark": {
+      "default": {
+        "line": "#FFFFFF"
+      },
+      "hover": {
+        "line": "#FFFFFF"
+      },
+      "active": {
+        "line": "#CCFF00"
+      },
+      "disabled": {
+        "line": "#8E8E93"
+      }
+    },
+    "light": {
+      "default": {
+        "line": "#000000"
+      },
+      "hover": {
+        "line": "#000000"
+      },
+      "active": {
+        "line": "#047857"
+      },
+      "disabled": {
+        "line": "#475569"
+      }
+    }
+  },
+  "sizes": [
+    16,
+    20,
+    24,
+    28,
+    32
+  ],
+  "darkMode": "class",
+  "context": {
+    "font": "'Plus Jakarta Sans', system-ui, sans-serif",
+    "radius": 12,
+    "brand": "#047857",
+    "onBrand": "#FFFFFF",
+    "surface": "#FFFFFF",
+    "sidebar": "#F4F5F7",
+    "text": "#000000",
+    "border": "#CBD5E1",
+    "surfaceDark": "#141416",
+    "sidebarDark": "#000000",
+    "textDark": "#FFFFFF",
+    "borderDark": "#2A2A2E"
+  },
+  "rationale": [
+    {
+      "decision": "Garis 1,75 pada grid 24",
+      "because": "Mengimbangi bobot optis Ionicons outline pada tombol dan kategori.",
+      "source": "src/components/AppIcon.tsx"
+    },
+    {
+      "decision": "Satu warna per ikon",
+      "because": "Ikon olahraga mengikuti warna teks atau kategori pada kedua tema.",
+      "source": "src/constants/theme.ts"
+    }
+  ]
+}
