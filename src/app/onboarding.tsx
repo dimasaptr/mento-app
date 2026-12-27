@@ -1,6 +1,5 @@
 import { useRef } from 'react';
-import { StyleSheet, View, type ScrollViewInstance } from 'react-native';
-import Svg, { Path } from 'react-native-svg';
+import { Image, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 
 import { AppIcon } from '@/components/AppIcon';
 import { AppText } from '@/components/AppText';
@@ -21,12 +20,12 @@ export default function OnboardingScreen() {
   return (
     <Screen testID="screen-onboarding" scrollRef={scrollRef} contentContainerStyle={styles.content}>
       <View style={styles.brand}>
-        <Svg accessible={false} width={38} height={28} viewBox="0 0 38 28">
-          <Path
-            d="M1 24 11 4h6l2 11L28 4h6l3 20h-7l-1.5-11-9 11h-5L13 13 8 24Z"
-            fill={tokens.accentPrimary}
-          />
-        </Svg>
+        <Image
+          source={require('../../assets/images/splash-icon.png')}
+          style={styles.brandLogo}
+          resizeMode="contain"
+          accessible={false}
+        />
         <AppText variant="metric" style={{ color: tokens.textPrimary }}>Mento</AppText>
       </View>
       <PageHeader
@@ -71,6 +70,7 @@ const styles = StyleSheet.create({
     paddingTop: spacing.xl,
   },
   brand: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  brandLogo: { width: 34, height: 34 },
   targetGuide: { gap: spacing.xs },
   guideNote: { fontSize: 12, lineHeight: 18 },
   privacy: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
