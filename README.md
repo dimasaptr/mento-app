@@ -56,8 +56,32 @@ Lalu buka `http://127.0.0.1:4180/ponsel?device=android&fresh=1` (atau `device=ip
 
 ---
 
-## Cara Pasang APK di Android
+## Cara Pasang di HP
+
+### 1. Android (Langsung via APK — Paling Mudah)
 
 1. Unduh **`mento-1.0.0-arm64-release.apk`** dari halaman [Releases](https://github.com/dimasaptr/mento-app/releases/latest).
-2. Buka file `.apk` di HP Android kamu dan izinkan instalasi dari sumber tidak dikenal jika diminta.
-3. Jalankan **Mento** — seluruh fitur berjalan langsung secara lokal tanpa login.
+2. Buka file `.apk` yang sudah terunduh di HP Android kamu.
+3. Jika muncul peringatan keamanan, pilih **Setelan / Izinkan dari sumber ini** (*Install unknown apps*), lalu ketuk **Pasang / Install**.
+4. Setelah selesai, buka **Mento** — seluruh fitur berjalan langsung secara offline tanpa login.
+
+*(Alternatif dari PC via Kabel USB / ADB: `adb install -r mento-1.0.0-arm64-release.apk`)*
+
+---
+
+### 2. iPhone / iOS (Via Expo Go)
+
+> **Catatan:** File `.apk` hanya untuk Android. Untuk iPhone, cara tercepat menjalankan aplikasi tanpa Apple Developer / App Store adalah melalui **Expo Go**:
+
+1. Unduh aplikasi **Expo Go** secara gratis dari **App Store** di iPhone kamu.
+2. Pastikan iPhone dan komputer berada di jaringan Wi-Fi yang sama.
+3. Jalankan perintah berikut di komputer:
+   ```bash
+   git clone https://github.com/dimasaptr/mento-app.git
+   cd mento-app
+   npm install
+   npx expo start
+   ```
+4. Buka aplikasi **Kamera** di iPhone, arahkan ke **QR Code** yang muncul di terminal, lalu ketuk notifikasi untuk membukanya di **Expo Go**.
+
+*(Untuk build native iOS langsung di Mac dengan Xcode, jalankan `npx expo run:ios`.)*
